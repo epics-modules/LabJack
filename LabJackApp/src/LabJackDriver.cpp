@@ -1554,15 +1554,15 @@ void LabJackDriver::pollerThread()
 
     // Read the digital inputs
     status = LJM_eReadAddress(LJMHandle_, LJT_DIO_STATE, LJM_INT32, &dblTemp);
-    newValue = (epicsUInt32) dblTemp;
-    reportError(status, functionName, "return from LJM_eReadAddress for LJT_DIO_STATE, address=%d, type=LJM_INT32, value=0x%x",
-                LJT_DIO_STATE, newValue);
     if (status) {
       if (!prevStatus) {
         reportError(status, functionName, "Error reading DIO_STATE");
       }
       goto error;
     }
+    newValue = (epicsUInt32) dblTemp;
+    reportError(status, functionName, "return from LJM_eReadAddress for LJT_DIO_STATE, address=%d, type=LJM_INT32, value=0x%x",
+                LJT_DIO_STATE, newValue);
     changedBits = newValue ^ prevInput;
     if (forceCallback_ || (changedBits != 0)) {
       prevInput = newValue;
